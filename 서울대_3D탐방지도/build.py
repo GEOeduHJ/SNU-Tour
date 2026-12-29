@@ -2,7 +2,7 @@
  1) 인터넷 없이 열리는 HTML 한 파일
  2) web/ : 웹 서버에 그대로 올리는 폴더"""
 import re, base64, os, subprocess, hashlib, shutil
-OUT='20261229_서울대_3D탐방지도_v1.1.html'
+OUT='20261229_서울대_3D탐방지도_v1.2.html'
 FONT=os.environ.get('FONT','/home/claude/game/f/package/dist/web/variable/woff2/PretendardVariable.woff2')
 s=open('src.html',encoding='utf8').read()
 t=open('package/build/three.module.min.js',encoding='utf8').read()

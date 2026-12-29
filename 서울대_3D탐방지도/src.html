@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서울대 3D 탐방지도 v1.1 (20261229)</title>
+<title>서울대 3D 탐방지도 v1.2 (20261229)</title>
 <meta name="description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
 <meta property="og:type" content="website"><meta property="og:title" content="서울대 3D 탐방지도"><meta property="og:description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
 <meta name="theme-color" content="#d9ecfa">
@@ -28,10 +28,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{border:0;backgrou
 .picking .tag{pointer-events:none!important}.picking canvas{cursor:crosshair}
 #guide{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:18px;padding:4px 6px 4px 18px;font-weight:800;z-index:8;width:max-content;max-width:94%;box-shadow:0 4px 14px #0b2a4a44}#guide button{background:#fff;color:var(--ink);border-radius:14px;padding:0 14px;font-weight:800;min-height:44px;flex:none}
 .tag.start{background:var(--ink);color:#fff}.tag.name{background:#ffffffd9;color:var(--sub);font-weight:600;font-size:13px;box-shadow:none;pointer-events:none;padding:.1em .5em}
-#ctl{position:absolute;left:16px;bottom:44px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}#ctl button{background:#fff;border-radius:14px;height:48px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0b2a4a22}
 #joy{position:absolute;right:20px;bottom:20px;display:grid;justify-items:center;gap:10px}.look{display:flex;gap:6px}.look button{background:#fff;border-radius:14px;font-weight:800;font-size:14px;padding:0 14px;box-shadow:0 2px 8px #0b2a4a22;white-space:nowrap}.look [aria-pressed=true]{background:var(--blue);color:#fff}#pad{width:132px;height:132px;border-radius:50%;background:#ffffffb8;box-shadow:0 2px 10px #0b2a4a33,inset 0 0 0 3px #fff;position:relative;touch-action:none;cursor:grab}#knob{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:var(--blue);box-shadow:0 3px 8px #0b2a4a55;pointer-events:none}
 #src{position:absolute;left:16px;bottom:10px;font-size:13px;background:#ffffffd9;border-radius:8px;padding:2px 8px;color:var(--sub)}#src a{color:inherit}
-#ctl,#joy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#joy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #load{padding:0 24px;position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;font-size:22px}
 aside{background:#fff;display:flex;flex-direction:column;overflow:hidden;font-size:clamp(16px,1.08vw,20px)}
 nav{display:grid;grid-template-columns:repeat(3,auto);gap:4px;padding:12px 16px 0;border-bottom:1px solid var(--line)}
@@ -57,9 +56,13 @@ label{font-weight:700;display:grid;gap:6px}input,select,textarea{border:0;backgr
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sum div{background:var(--pale);border-radius:16px;padding:12px}.sum b{display:block;font-size:1.5em;font-weight:800;line-height:1.2}.sum span{font-size:.88em;color:var(--sub)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--sub)}details>div{display:grid;gap:10px}
 #msg{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:.6em 1.1em;font-weight:700;z-index:9;max-width:90%}
-@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:46% 54%}#ctl{bottom:38px;left:10px;grid-template-columns:repeat(3,44px)}#ctl button{height:44px}#panel{padding:16px 16px 24px}nav{padding-top:4px}#src{left:10px;bottom:6px;font-size:min(10px,2.7vw);white-space:nowrap;padding:2px 6px}#joy{right:10px;bottom:34px;gap:6px}#pad{width:104px;height:104px}#knob{left:28px;top:28px;width:48px;height:48px}nav button{font-size:15px}}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:46% 54%}#panel{padding:16px 16px 24px}nav{padding-top:4px}#src{left:10px;bottom:6px;font-size:min(10px,2.7vw);white-space:nowrap;padding:2px 6px}#joy{right:10px;bottom:34px;gap:6px}#pad{width:52px;height:52px;box-shadow:0 2px 8px #0b2a4a33,inset 0 0 0 2px #fff}#pad::after{content:"";position:absolute;inset:-14px;border-radius:50%}#knob{left:14px;top:14px;width:24px;height:24px}nav button{font-size:15px}}
 /* 휴대폰을 가로로 눕혔을 때: 지도와 글을 나란히 */
-@media(max-width:950px) and (min-width:560px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:100%}#panel h1{font-size:26px}}
+@media(max-width:950px) and (min-width:560px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:100%}#panel h1{font-size:26px}#pad{width:52px;height:52px;box-shadow:0 2px 8px #0b2a4a33,inset 0 0 0 2px #fff}#pad::after{content:"";position:absolute;inset:-14px;border-radius:50%}#knob{left:14px;top:14px;width:24px;height:24px}}
+/* 휴대폰 세로 화면의 '내 코스': 걷는 동안 지도 2/3, 설명 1/3. 화살표(#lift)를 누르면 설명이 올라옴(.up) */
+#lift{display:none}
+@media(max-width:860px) and (orientation:portrait),(max-width:559px){#app.crs{grid-template-rows:minmax(0,2fr) minmax(0,1fr)}#app.crs.up{grid-template-rows:minmax(0,3fr) minmax(0,7fr)}.crs aside{position:relative}.crs nav{padding-right:68px}
+.crs #lift{display:grid;place-items:center;position:absolute;right:12px;top:2px;width:44px;height:44px;border-radius:50%;background:var(--pale);color:var(--blue)}.up #lift svg{transform:rotate(180deg)}}
 </style>
 </head>
 <body>
@@ -67,10 +70,9 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 addEventListener('error',e=>{if(e.target&&e.target.tagName=='SCRIPT'){window.NOFILE=1;const l=document.getElementById('load');l.hidden=false;l.innerHTML='인터넷 연결이 끊겨 지도를 다 받지 못했어요<br><button class="pri" style="margin-top:14px" onclick="location.reload()">다시 불러오기</button>'}},true)</script>
 <div id="app">
  <div id="stage"><div id="load">캠퍼스를 세우고 있어요</div><div id="tags"></div>
-  <div id="ctl"><button id="c-l" aria-label="왼쪽으로 돌리기">↺</button><button id="c-in" aria-label="가까이">＋</button><button id="c-r" aria-label="오른쪽으로 돌리기">↻</button><button id="c-t" aria-label="위에서 보기">위</button><button id="c-out" aria-label="멀리">－</button><button id="c-all" aria-label="전체 보기">전체</button></div>
   <div id="joy" hidden><div class="look"><button id="w-me">내 위치로</button><button id="w-lock" aria-pressed="false">시선 고정</button></div><div id="pad" aria-label="캐릭터 조종 조이스틱"><i id="knob"></i></div></div>
   <div id="src">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 기여자</a> · 건물 높이 국토교통부 · 지형 AWS Terrain Tiles</div><div id="guide" hidden><span>포인트를 넣을 곳을 지도에서 눌러 주세요</span><button id="p-no2">취소</button></div><div id="msg" role="status" hidden></div></div>
- <aside><nav role="tablist"><button role="tab" id="t-tour">둘러보기</button><button role="tab" id="t-map">함께 채우기</button><button role="tab" id="t-course">내 코스</button></nav><div id="panel"></div></aside>
+ <aside><nav role="tablist"><button role="tab" id="t-tour">둘러보기</button><button role="tab" id="t-map">함께 채우기</button><button role="tab" id="t-course">내 코스</button></nav><button id="lift" aria-controls="panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><div id="panel"></div></aside>
 </div>
 <script>/*THREE*/</script>
 <script>/*DATA*/</script>
@@ -266,8 +268,6 @@ const goTo=(at,y,d,a,el=.62,fast)=>{const r=a*Math.PI/180,to=new T.Vector3(at[0]
  if(calm||fast){oc.target.copy(to);cam.position.copy(p);oc.update();dirty=true;return}
  const f=cam.position.clone(),t=oc.target.clone(),L=f.distanceTo(p);fly={k:0,ms:Math.min(2600,900+L*1.1),f,t,p,to,lift:Math.min(260,L*.22),s:performance.now()}};
 const all=fast=>goTo([cx-70,cz+190],130,2700,-14,.86,fast);
-const spin=d=>{const o=cam.position.clone().sub(oc.target).applyAxisAngle(new T.Vector3(0,1,0),d);cam.position.copy(oc.target).add(o);oc.update();dirty=true};
-const zoom=k=>{const o=cam.position.clone().sub(oc.target);o.setLength(Math.min(3500,Math.max(70,o.length()*k)));cam.position.copy(oc.target).add(o);oc.update();dirty=true};
 
 /* ───── 7. 길 찾기 (OSM 보행로) ───── */
 const NN=D.g.n.map(([x,z])=>[x/10,z/10]),AD=NN.map(()=>[]);for(let i=0;i<D.g.e.length;i+=3){const a=D.g.e[i],b=D.g.e[i+1],l=Math.hypot(NN[a][0]-NN[b][0],NN[a][1]-NN[b][1]);AD[a].push([b,l]);AD[b].push([a,l])}
@@ -296,7 +296,7 @@ const hit=(x,z)=>x<G.x+8||z<G.z+8||x>G.x+W-8||z>G.z+H-8||[[0,0],[1.3,0],[-1.3,0]
 const mins=(ax,az,bx,bz)=>Math.hypot(bx-ax,bz-az)/WALK+Math.max(0,hAt(bx,bz)-hAt(ax,az))/10; /* 실제 도보로 걸리는 분 */
 let wline=null;const clearLine=()=>{if(wline){scene.remove(wline);wline.geometry.dispose();wline=null}};
 const stop=()=>{A.go=null;clearLine();S.walk.at=[+A.x.toFixed(1),+A.z.toFixed(1)];keep()};
-const walkTo=(at,name,id)=>{const c=[A.x,A.z],p=path(snap(c),snap(at));while(p.length>1&&Math.hypot(p[1][0]-c[0],p[1][1]-c[1])<=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])+.5)p.shift();if(!id&&!hit(...at)&&Math.hypot(p.at(-1)[0]-at[0],p.at(-1)[1]-at[1])<25)p.push(at);p.unshift(c);A.h=p[1]?Math.atan2(p[1][0]-c[0],p[1][1]-c[1]):A.h;setNear(null);clearLine();wline=tube(p,.55,.3,'#1b64da');if(wline)scene.add(wline);A.go={p,k:1,name,id};if(!A.follow)home();show(1);dirty=true};
+const walkTo=(at,name,id)=>{const c=[A.x,A.z],p=path(snap(c),snap(at));while(p.length>1&&Math.hypot(p[1][0]-c[0],p[1][1]-c[1])<=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])+.5)p.shift();if(!id&&!hit(...at)&&Math.hypot(p.at(-1)[0]-at[0],p.at(-1)[1]-at[1])<25)p.push(at);p.unshift(c);A.h=p[1]?Math.atan2(p[1][0]-c[0],p[1][1]-c[1]):A.h;setNear(null);clearLine();wline=tube(p,.55,.3,'#1b64da');if(wline)scene.add(wline);A.go={p,k:1,name,id};lift(false);if(!A.follow)home();show(1);dirty=true};
 const rOf=o=>{if(o.r)return o.r;const b=inB(...o.at);return b?Math.max(...b.q.map(p=>Math.hypot(p[0]-o.at[0],p[1]-o.at[1])))+14:26};
 const setNear=o=>{A.near=o||null;A.nb=o?o.b||inB(...o.at):null};
 const visit=o=>{setNear(o);if(!S.walk.seen.includes(o.id))S.walk.seen.push(o.id)};
@@ -306,7 +306,7 @@ const arrive=()=>{const g=A.go,o=g.id&&where(g.id);stop();if(o){visit(o);const a
 /* 순간이동: 가장 가까운 길 위에 내려 주고 그쪽을 바라보게 함 */
 const open=p=>{let b=0,d=1e9;NN.forEach((q,i)=>{if(comp[i]!=main)return;const e=Math.hypot(q[0]-p[0],q[1]-p[1]);if(e<d&&!hit(...q)){d=e;b=i}});return NN[b]};
 {const b=box.get(START.osm);START.at=open(b.m);START.h=Math.atan2(START.at[0]-b.m[0],START.at[1]-b.m[1]);START.y=b.top;START.m=b.m;const w=S.walk.at,ok=Array.isArray(w)&&w.length==2&&w.every(Number.isFinite);[A.x,A.z]=ok?w:START.at;if(!ok)A.h=START.h}
-const warp=(at,name,o)=>{stop();[A.x,A.z]=open(at);A.h=Math.atan2(at[0]-A.x,at[1]-A.z);S.walk.at=[A.x,A.z];if(o)visit(o);else setNear(null);home(1,o?42:85);show(1);$('panel').scrollTop=0;msg(toward(name)+' 순간이동했어요')};
+const warp=(at,name,o)=>{stop();[A.x,A.z]=open(at);A.h=Math.atan2(at[0]-A.x,at[1]-A.z);S.walk.at=[A.x,A.z];if(o)visit(o);else setNear(null);lift(false);home(1,o?42:85);show(1);$('panel').scrollTop=0;msg(toward(name)+' 순간이동했어요')};
 const area=q=>{let s=0;for(let i=0;i<q.length;i++){const[a,b]=q[i],[c,d]=q[(i+1)%q.length];s+=a*d-c*b}return Math.abs(s/2)};
 const REP={};for(const c in COL)REP[c]=bl.filter(b=>b.c==c&&!b.o).sort((a,b)=>b.n.startsWith(c=='법학전문대학원'?'법과대학':c)-a.n.startsWith(c=='법학전문대학원'?'법과대학':c)||area(b.q)-area(a.q))[0];
 const left=()=>{const g=A.go;let m=0,t=0,a=[A.x,A.z];for(let i=g.k;i<g.p.length;i++){const b=g.p[i];m+=Math.hypot(b[0]-a[0],b[1]-a[1]);t+=mins(...a,...b);a=b}return[m,t/FAST]};
@@ -320,7 +320,7 @@ const steer=()=>{let[x,y]=A.stick;const k=A.keys;if(k.has('ArrowLeft')||k.has('K
 let paintT=0;
 const walk=(dt,now)=>{ /* dt 초 */
  const ox=A.x,oz=A.z,man=steer();let T0=dt/60*FAST,m=0,used=0; /* T0: 이번 프레임에 쓸 '실제 도보' 분 */
- if(man){if(A.go){stop();show(1)}const f=new T.Vector3();cam.getWorldDirection(f);const a=Math.atan2(f.x,f.z),dx=Math.sin(a)*-man[1]-Math.cos(a)*man[0],dz=Math.cos(a)*-man[1]+Math.sin(a)*man[0],mag=Math.hypot(dx,dz);T0*=mag;A.want=Math.atan2(dx,dz);
+ if(man){lift(false);if(A.go){stop();show(1)}const f=new T.Vector3();cam.getWorldDirection(f);const a=Math.atan2(f.x,f.z),dx=Math.sin(a)*-man[1]-Math.cos(a)*man[0],dz=Math.cos(a)*-man[1]+Math.sin(a)*man[0],mag=Math.hypot(dx,dz);T0*=mag;A.want=Math.atan2(dx,dz);
   const free=hit(A.x,A.z);let guard=0;while(T0>1e-6&&guard++<80){const L=.4,ux=dx/mag*L,uz=dz/mag*L;let nx=A.x+ux,nz=A.z+uz;if(!free&&hit(nx,nz)){if(!hit(nx,A.z))nz=A.z;else if(!hit(A.x,nz))nx=A.x;else break}const c=mins(A.x,A.z,nx,nz);if(c<1e-7)break;const k=Math.min(1,T0/c);const px=A.x,pz=A.z;A.x+=(nx-A.x)*k;A.z+=(nz-A.z)*k;m+=Math.hypot(A.x-px,A.z-pz);used+=c*k;T0-=c*k}}
  else if(A.go){let guard=0;while(T0>1e-6&&A.go&&guard++<400){const g=A.go,b=g.p[g.k];if(!b){A.done=1;break}const d=Math.hypot(b[0]-A.x,b[1]-A.z);if(d<.05){g.k++;continue}const L=Math.min(2,d),nx=A.x+(b[0]-A.x)/d*L,nz=A.z+(b[1]-A.z)/d*L,c=mins(A.x,A.z,nx,nz),k=Math.min(1,T0/c);A.want=Math.atan2(b[0]-A.x,b[1]-A.z);A.x+=(nx-A.x)*k;A.z+=(nz-A.z)*k;m+=L*k;used+=c*k;T0-=c*k}}
  const mv=m>1e-4;S.walk.m+=m;S.walk.min+=used;
@@ -339,8 +339,8 @@ const walk=(dt,now)=>{ /* dt 초 */
   live();if(mv&&now-(A.sv||0)>3000){A.sv=now;S.walk.at=[+A.x.toFixed(1),+A.z.toFixed(1)];keep()}}
  if(A.done){A.done=0;arrive()}};
 const live=()=>{const t=$('w-left');if(t&&A.go){const[m,k]=left(),c=Math.max(1,Math.round(k*60));t.textContent=`${Math.round(m)}m 남음 · ${c>59?Math.floor(c/60)+'분 ':''}${c%60}초 뒤 도착`}};
-{const pad=$('pad'),kn=$('knob');let on=null;const mv=e=>{const r=pad.getBoundingClientRect(),R=r.width/2;let x=(e.clientX-r.left-R)/(R*.62),y=(e.clientY-r.top-R)/(R*.62);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}A.stick=[x,y];kn.style.transform=`translate(${x*R*.55}px,${y*R*.55}px)`},up=()=>{on=null;A.stick=[0,0];kn.style.transform=''};
-pad.addEventListener('pointerdown',e=>{on=e.pointerId;try{pad.setPointerCapture(on)}catch{}if(!A.follow)home();mv(e);e.preventDefault()});pad.addEventListener('pointermove',e=>{if(e.pointerId===on)mv(e)});for(const k of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(k,up)}
+{const pad=$('pad'),kn=$('knob');let on=null,r=null;const mv=e=>{const R=r.width/2;let x=(e.clientX-r.left-R)/(R*.62),y=(e.clientY-r.top-R)/(R*.62);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}A.stick=[x,y];kn.style.transform=`translate(${x*R*.55}px,${y*R*.55}px)`},up=()=>{on=null;A.stick=[0,0];kn.style.transform=''};
+pad.addEventListener('pointerdown',e=>{on=e.pointerId;r=pad.getBoundingClientRect(); /* 누른 순간의 자리를 기준으로: 움직이는 동안 설명 칸이 내려가도 방향이 틀어지지 않음 */try{pad.setPointerCapture(on)}catch{}if(!A.follow)home();mv(e);e.preventDefault()});pad.addEventListener('pointermove',e=>{if(e.pointerId===on)mv(e)});for(const k of['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(k,up)}
 const MOVE=/^(Arrow(Up|Down|Left|Right)|Key[WASD])$/;
 document.addEventListener('keydown',e=>{if(S.tab!='course'||!MOVE.test(e.code)||e.ctrlKey||e.metaKey||e.altKey||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;e.preventDefault();A.keys.add(e.code);if(!A.follow)home()});
 document.addEventListener('keyup',e=>A.keys.delete(e.code));addEventListener('blur',()=>A.keys.clear());
@@ -370,7 +370,9 @@ const norm=b=>{const hc=S.tab=='tour'&&(S.col||S.i>=0&&SPOTS[S.i].col);const cur
 const paint=()=>{for(const b of bl)skin(b,A.ghost.has(b)?GHOST:norm(b));dirty=true};
 const chip=(id,t,on,c)=>`<button class="chip" id="${id}" aria-pressed="${!!on}"${c?` style="--c:${c}"`:''}>${c?'<i></i>':''}${t}</button>`;
 let edit=false,more=false;
-const show=stay=>{keep();$('guide').hidden=!(S.tab=='map'&&S.draft.step=='pick');$('stage').classList.toggle('picking',!$('guide').hidden);for(const t of['tour','map','course'])$('t-'+t).setAttribute('aria-selected',S.tab==t);const P=$('panel');
+/* 휴대폰 '내 코스'에서 설명 칸 올리기/내리기 */
+const lift=v=>{const a=$('app').classList;a.toggle('up',v);$('lift').setAttribute('aria-expanded',v);$('lift').setAttribute('aria-label',v?'설명 내리고 지도 크게 보기':'설명 올려서 크게 보기')};lift(false);
+const show=stay=>{keep();$('app').classList.toggle('crs',S.tab=='course');$('guide').hidden=!(S.tab=='map'&&S.draft.step=='pick');$('stage').classList.toggle('picking',!$('guide').hidden);for(const t of['tour','map','course'])$('t-'+t).setAttribute('aria-selected',S.tab==t);const P=$('panel');
  if(S.tab=='tour'){const s=SPOTS[S.i],col=S.grp=='col',f=S.col&&INFO[S.col],k=col?CL.indexOf(S.col):S.i,L=col?CL:SPOTS.map(q=>q.n),last=k==L.length-1;
   P.innerHTML=(f?`<p class="col" style="color:color-mix(in srgb,${COL[S.col]} 78%,#000)">단과대학 ${k+1}/${L.length}</p><h1>${S.col}</h1><h2>${f.t}</h2>${f.dep?`<div class="dep">${f.dep.split(' ').map(x=>`<span>${x}</span>`).join('')}</div>`:''}<p>${f.s}</p><div class="ask"><b>멘토에게 물어봐요</b>${f.q}</div>`
    :s?`<p class="col">${s.c}</p><h1>${s.n}</h1><h2>${s.t}</h2><p>${s.s}</p><div class="ask"><b>멘토에게 물어봐요</b>${s.q}</div>`:`<h1>서울대 관악캠퍼스</h1><p>단과대학과 기타 시설로 나눠 둘러봐요. 지도나 아래 목록에서 궁금한 곳을 눌러 주세요.</p>`)+
@@ -406,7 +408,7 @@ const show=stay=>{keep();$('guide').hidden=!(S.tab=='map'&&S.draft.step=='pick')
  if(!stay)P.scrollTop=0;paint();mark();dirty=true;
  if(!stay){if(S.tab=='tour'){const s=SPOTS[S.i];if(s)goTo(s.at,s.b?(s.y+hAt(...s.at))/2:hAt(...s.at)+(s.id=='gate'?5.5:4),s.d,s.a,s.el||.62);else if(S.col){const q=bl.filter(b=>b.c==S.col);if(q.length){const x=q.map(b=>b.m[0]),z=q.map(b=>b.m[1]),a=[(Math.min(...x)+Math.max(...x))/2,(Math.min(...z)+Math.max(...z))/2],w=Math.hypot(Math.max(...x)-Math.min(...x),Math.max(...z)-Math.min(...z));goTo(a,hAt(...a),Math.max(420,w*1.5+260),-25,.85)}}else all()}}};
 const tab=t=>{const was=S.tab;if(S.draft.step=='pick')S.draft.step=S.draft.place?'write':'idle';S.tab=t;sel=null;edit=false;if(was=='course'&&t!='course')leave();
- if(t=='course'){drawCourse();if(was!='course')setNear(null);show(1);if(was!='course'||!me.visible)enter()}else if(t=='map'){show(1);goTo([20,-330],90,1250,-20,.85)}else show();$('panel').scrollTop=0};
+ lift(false);if(t=='course'){drawCourse();if(was!='course')setNear(null);show(1);if(was!='course'||!me.visible)enter()}else if(t=='map'){show(1);goTo([20,-330],90,1250,-20,.85)}else show();$('panel').scrollTop=0};
 const reCourse=()=>{drawCourse();show(1)};
 /* 둘러보기: 다음과 이전. 단과대학이 끝나면 기타 시설로, 그다음은 함께 채우기로 */
 const turn=d=>{const c=S.grp=='col',k=(c?CL.indexOf(S.col):S.i)+d;if(k<0)return;if(c){if(k>=CL.length){S.grp='fac';S.col=null;S.i=0}else S.col=CL[k]}else if(k>=SPOTS.length)return tab('map');else S.i=k;show()};
@@ -417,7 +419,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.w){go(d.w);$('panel').scrollTop=0}else if(d.j){const o=where(d.j);warp(o.at,label(o),o)}else if(d.t){const q=REP[d.t];warp(q.m,d.t)}
  else if(id=='w-stop'){stop();show(1)}else if(id=='w-jump'){if(A.go){[A.x,A.z]=A.go.p.at(-1);arrive();home(1)}}
  else if(id=='w-again'){S.walk.seen=S.walk.seen.filter(i=>!S.course.includes(i));go(S.course[0])}
- else if(id=='w-me')home();else if(id=='w-lock'){S.walk.lock=!S.walk.lock;b.setAttribute('aria-pressed',S.walk.lock);keep();if(!A.follow)home();msg(S.walk.lock?'지금 보고 있는 방향으로 고정했어요':'캐릭터가 가는 방향을 따라 봐요')}
+ else if(id=='lift')lift(!$('app').classList.contains('up'));else if(id=='w-me')home();else if(id=='w-lock'){S.walk.lock=!S.walk.lock;b.setAttribute('aria-pressed',S.walk.lock);keep();if(!A.follow)home();msg(S.walk.lock?'지금 보고 있는 방향으로 고정했어요':'캐릭터가 가는 방향을 따라 봐요')}
  else if(id=='w-over')overview();else if(id=='w-edit'){edit=!edit;show(1)}else if(id=='p-fill')tab('map');else if(id=='p-see')tab('course');
  else if(id=='w-reset'){stop();S.walk={at:null,seen:[],m:0,min:0,lock:S.walk.lock};setNear(null);[A.x,A.z]=START.at;A.h=START.h;keep();show(1);$('panel').scrollTop=0;home(1)}
  else if(d.g){if(S.grp!=d.g){S.grp=d.g;S.i=-1;S.col=null;show()}}
@@ -434,8 +436,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(old)sel=old.id;S.draft=blank(q.team);drawCourse();show(1);$('panel').scrollTop=0;goTo(v.at,yAt(...v.at),340,20);msg(old?'고친 내용을 저장했어요':'등록했어요. 내 코스에도 이어졌어요')}
  else if(id=='p-out'){const v=JSON.stringify(S.pins);$('f-io').value=v;$('f-io').select();try{navigator.clipboard?.writeText(v).then(()=>msg('복사했어요'),()=>msg('글자를 직접 복사해 주세요'))}catch{}}
  else if(id=='p-in'){try{const a=JSON.parse($('f-io').value),ok=a.filter(p=>p&&typeof p.id=='string'&&CAT[p.cat]&&Array.isArray(p.at)&&p.at.length==2&&p.at.every(Number.isFinite)&&!S.pins.some(q=>q.id==p.id)).map(p=>({id:p.id,team:String(p.team).slice(0,4),cat:p.cat,place:String(p.place).slice(0,40),at:p.at,txt:String(p.txt).slice(0,100)}));S.pins.push(...ok);show(1);msg(ok.length+'개를 합쳤어요')}catch{msg('붙여넣은 내용을 읽을 수 없어요')}}
- else if(d.add){S.course.push(d.add);more=true;reCourse()}else if(d.rm){S.course=S.course.filter(c=>c!=d.rm);reCourse()}else if(d.up){const i=S.course.indexOf(stops()[+d.up].id);[S.course[i-1],S.course[i]]=[S.course[i],S.course[i-1]];reCourse()}
- else if(id=='c-l')spin(.4);else if(id=='c-r')spin(-.4);else if(id=='c-in')zoom(.7);else if(id=='c-out')zoom(1.4);else if(id=='c-all'){if(S.tab=='course'&&stops().length)overview();else{hold(false);all()}}else if(id=='c-t'){const o=oc.target,r=cam.position.distanceTo(o);goTo([o.x,o.z],o.y,r,0,1.5)}});
+ else if(d.add){S.course.push(d.add);more=true;reCourse()}else if(d.rm){S.course=S.course.filter(c=>c!=d.rm);reCourse()}else if(d.up){const i=S.course.indexOf(stops()[+d.up].id);[S.course[i-1],S.course[i]]=[S.course[i],S.course[i-1]];reCourse()}});
 document.addEventListener('toggle',e=>{if(e.target.id=='more')more=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id=='f-txt'){S.draft.txt=e.target.value;keep()}if(e.target.id=='f-name'){S.draft.name=e.target.value;keep();mark()}if(e.target.id=='f-team'){S.draft.team=e.target.value;keep()}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&S.tab=='map'&&S.draft.step=='pick')return $('p-no').click();if(/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)||S.tab!='tour')return;const f=e.key=='ArrowRight'||e.key=='PageDown';if(f||e.key=='ArrowLeft'||e.key=='PageUp'){e.preventDefault();if(!f||S.grp=='col'||S.i<SPOTS.length-1)turn(f?1:-1)}});
@@ -448,8 +449,8 @@ ren.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[
  else if(b.q)msg(`${b.n||'이름 없는 건물'}${b.f?` · ${b.f}층`:''}${b.e?' · 높이는 추정값':''}`)});
 
 /* ───── 10. 그리기 ───── */
-const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true};const ro=new ResizeObserver(fit);ro.observe($('stage'));fit();
-const ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;let first=true,pt=0;
+let first=true;const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(!w||!h)return;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true;if(!first){ren.render(scene,cam);place()}};const ro=new ResizeObserver(fit);ro.observe($('stage'));fit();
+const ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;let pt=0;
 const loop=t=>{requestAnimationFrame(loop);const dt=Math.min(.5,Math.max(0,(t-pt)/1000));pt=t;if(fly){const k=Math.min(1,(t-fly.s)/fly.ms),e=ease(Math.max(0,k));cam.position.lerpVectors(fly.f,fly.p,e);cam.position.y+=Math.sin(Math.PI*e)*fly.lift;oc.target.lerpVectors(fly.t,fly.to,e);cam.lookAt(oc.target);if(k>=1){fly=null;if(S.tab!='course')oc.update()}dirty=true}if(S.tab=='course')walk(dt,performance.now());if(!dirty)return;dirty=false;if(first){ren.shadowMap.needsUpdate=true;first=false}{const w=S.tab=='course'&&cam.position.distanceTo(oc.target)<170?.25:1;for(const s of stems.children){s.scale.x=s.scale.z=w;s.visible=w==1||Math.hypot(s.position.x-cam.position.x,s.position.z-cam.position.z)>30}}if(trail){const c=S.tab=='course',f=cam.position.distanceTo(oc.target)>170;trail.visible=c&&f;thin.visible=c&&!f}ren.render(scene,cam);place()};
 all(true);drawCourse();S.i=good(saved)?S.i:-1;show(S.i<0&&!S.col||S.tab!='tour');if(S.tab=='course')enter();$('load').hidden=true;requestAnimationFrame(loop);
 document.fonts?.ready.then(()=>{for(const l of LB)l.w=l.h=undefined;dirty=true});
