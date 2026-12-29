@@ -41,5 +41,6 @@ src=src[:i]+f'<script src="{put("app.js",src[i+8:j].strip()+chr(10))}"></script>
 src=re.sub(r'<title>.*?</title>','<title>서울대 3D 탐방지도</title>',src,count=1)
 src=re.sub(r'<meta name="claude:search"[^>]*>\n','',src,count=1)
 open(WEB+'/index.html','w',encoding='utf8').write(src)
+open(WEB+'/.nojekyll','w').close() # GitHub Pages가 파일을 가공하지 않게 함
 shutil.copy('package/LICENSE',WEB+'/assets/three-LICENSE.txt')
 print(WEB+'/',sum(os.path.getsize(os.path.join(d,f)) for d,_,fs in os.walk(WEB) for f in fs)//1024,'KB')
