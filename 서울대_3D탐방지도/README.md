@@ -9,7 +9,7 @@ https://geoeduhj.github.io/SNU-Tour/ (GitHub Pages, `gh-pages` 브랜치)
 고친 뒤 이 주소에 반영하기: `python3 build.py` → 커밋 → 저장소 맨 위 폴더에서 아래 두 줄 실행. 1~2분 뒤 바뀝니다.
 ```
 git push origin main
-git subtree push --prefix=서울대_3D탐방지도/web origin gh-pages
+git -c core.quotePath=false subtree push --prefix=서울대_3D탐방지도/web origin gh-pages
 ```
 
 ## 다른 곳에 올리기
