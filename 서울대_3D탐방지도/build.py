@@ -2,7 +2,7 @@
  1) 인터넷 없이 열리는 HTML 한 파일
  2) web/ : 웹 서버에 그대로 올리는 폴더"""
 import re, base64, os, subprocess, hashlib, shutil
-OUT='20261229_서울대_3D탐방지도_v1.4.html'
+OUT='20261229_서울대_3D탐방지도_v1.7.html'
 FONT=os.environ.get('FONT','/home/claude/game/f/package/dist/web/variable/woff2/PretendardVariable.woff2')
 s=open('src.html',encoding='utf8').read()
 t=open('package/build/three.module.min.js',encoding='utf8').read()
@@ -17,7 +17,7 @@ if not os.path.exists('sub.woff2'):
     open('chars.txt','w',encoding='utf8').write(ks+''.join(map(chr,range(32,127)))+'·“”‘’…→↺↻＋－©')
     subprocess.run(['pyftsubset',FONT,'--text-file=chars.txt','--flavor=woff2','--output-file=sub.woff2'],check=True)
 b=base64.b64encode(open('sub.woff2','rb').read()).decode()
-data='window.CAMPUS='+open('campus.json',encoding='utf8').read().replace('</','<\\/')+';'
+data='window.CAMPUS='+open('campus.json',encoding='utf8').read().replace('</','<\\/')+';\nwindow.BUS='+open('bus.json',encoding='utf8').read()+';'
 src=s
 for k,v in(('/*FONT*/','@font-face{font-family:P;font-weight:45 920;src:url(data:font/woff2;base64,'+b+") format('woff2')}"),('/*THREE*/',three),('/*DATA*/',data)):
     assert s.count(k)==1; s=s.replace(k,v)
