@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울대 3D 탐방지도</title>
+<meta name="description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
+<meta property="og:type" content="website"><meta property="og:title" content="서울대 3D 탐방지도"><meta property="og:description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
+<meta name="theme-color" content="#d9ecfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b64da'/%3E%3Cpath d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23fff'/%3E%3Ccircle cx='16' cy='13' r='3.2' fill='%231b64da'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:P;font-weight:45 920;font-display:swap;src:url(assets/font.860d0a2e.woff2) format('woff2')}
+:root{--ink:#191f28;--sub:#4e5968;--line:#e5e8eb;--soft:#f2f4f6;--blue:#1b64da;--pale:#e8f3ff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color:var(--ink);background:#d9ecfa;font:500 16px/1.55 P,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;color-scheme:light;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,30vw,520px)}
+#stage{position:relative;overflow:hidden}#stage canvas{position:absolute;inset:0;display:block;touch-action:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;white-space:nowrap;border-radius:12px;padding:.25em .7em;background:#fff;font-weight:700;font-size:clamp(14px,1.05vw,19px);line-height:1.4;box-shadow:0 2px 8px #0b2a4a33;will-change:transform}
+.tag.on{background:var(--blue);color:#fff;font-size:clamp(17px,1.4vw,26px);z-index:5}
+.tag.pin{color:#fff;border-radius:14px 14px 14px 3px}.tag.pin b{font-weight:800}.tag.pin.mini{border-radius:50%;padding:0;width:30px;height:30px;line-height:30px;text-align:center}.tag.pin.mini span{display:none}
+.tag.card{white-space:normal;width:max-content;max-width:min(320px,72vw);padding:.6em .9em;border-radius:18px 18px 18px 4px;z-index:6;text-align:left;font-size:clamp(16px,1.2vw,22px)}.tag.card b,.tag.card span{display:block}.tag.card span{font-weight:600}
+.picking .tag{pointer-events:none!important}.picking canvas{cursor:crosshair}
+#guide{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:18px;padding:4px 6px 4px 18px;font-weight:800;z-index:8;width:max-content;max-width:94%;box-shadow:0 4px 14px #0b2a4a44}#guide button{background:#fff;color:var(--ink);border-radius:14px;padding:0 14px;font-weight:800;min-height:44px;flex:none}
+.tag.start{background:var(--ink);color:#fff}.tag.name{background:#ffffffd9;color:var(--sub);font-weight:600;font-size:13px;box-shadow:none;pointer-events:none;padding:.1em .5em}
+#ctl{position:absolute;left:16px;bottom:44px;display:grid;grid-template-columns:repeat(3,48px);gap:6px}#ctl button{background:#fff;border-radius:14px;height:48px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0b2a4a22}
+#joy{position:absolute;right:20px;bottom:20px;display:grid;justify-items:center;gap:10px}.look{display:flex;gap:6px}.look button{background:#fff;border-radius:14px;font-weight:800;font-size:14px;padding:0 14px;box-shadow:0 2px 8px #0b2a4a22;white-space:nowrap}.look [aria-pressed=true]{background:var(--blue);color:#fff}#pad{width:132px;height:132px;border-radius:50%;background:#ffffffb8;box-shadow:0 2px 10px #0b2a4a33,inset 0 0 0 3px #fff;position:relative;touch-action:none;cursor:grab}#knob{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:var(--blue);box-shadow:0 3px 8px #0b2a4a55;pointer-events:none}
+#src{position:absolute;left:16px;bottom:10px;font-size:13px;background:#ffffffd9;border-radius:8px;padding:2px 8px;color:var(--sub)}#src a{color:inherit}
+#ctl,#joy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#load{padding:0 24px;position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:800;font-size:22px}
+aside{background:#fff;display:flex;flex-direction:column;overflow:hidden;font-size:clamp(16px,1.08vw,20px)}
+nav{display:grid;grid-template-columns:repeat(3,auto);gap:4px;padding:12px 16px 0;border-bottom:1px solid var(--line)}
+nav button{font-weight:700;color:var(--sub);border-bottom:4px solid transparent;padding:.5em 0}nav button[aria-selected=true]{color:var(--ink);font-weight:800;border-color:var(--ink)}
+#panel{flex:1;overflow-y:auto;padding:22px 24px 28px;display:flex;flex-direction:column;gap:16px}
+#panel>*{flex:none}#panel h1{font-size:clamp(28px,2.4vw,44px)}#panel h2{font-size:1.25em}
+.col{font-weight:800;color:var(--blue)}.ask{background:#fff3c9;border-radius:18px;padding:14px 18px;font-weight:700}.ask b{display:block;color:#7a5200;font-weight:800;font-size:.9em}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pri{background:var(--blue);color:#fff;font-weight:800;border-radius:16px;padding:.6em 1.3em}.pri:disabled{background:#b0b8c1;cursor:default}.sec{background:var(--soft);font-weight:700;border-radius:16px;padding:.6em 1.1em}
+.chip{border-radius:99px;background:var(--soft);font-weight:700;padding:0 .95em;font-size:.92em;display:inline-flex;align-items:center;gap:.45em}.chip i{width:.8em;height:.8em;border-radius:50%;background:var(--c)}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.list{display:grid;gap:2px;margin:0;padding:0;list-style:none}.list li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.list button.go{flex:1;text-align:left;padding:.55em 0;font-weight:700;line-height:1.4}.list small{display:block;color:var(--sub);font-weight:500;font-size:.88em}.list .n{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:.85em}
+.x{color:var(--sub);font-weight:700;padding:0 .6em;font-size:.88em}
+.big{width:100%;font-size:1.15em;padding:.8em 1em;border-radius:20px}
+.step{display:flex;align-items:center;gap:.5em;font-weight:800}.step i{font-style:normal;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.85em}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.leg button{display:flex;align-items:center;gap:.45em;background:var(--soft);border-radius:16px;padding:.5em .7em;font-size:.95em;font-weight:700;text-align:left}.leg i,.key i{flex:none;width:1em;height:1em;border-radius:50%;background:var(--c)}.leg [aria-pressed=true]{background:color-mix(in srgb,var(--c) 78%,#000);color:#fff}.leg [aria-pressed=true] i{background:#fff}
+.leg.tri{grid-template-columns:repeat(3,minmax(0,1fr))}.leg.tri button{gap:.4em;padding:.5em .55em;white-space:nowrap}.leg.tri b{flex:none;width:1.65em;height:1.65em;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:800;font-size:.82em}.leg.tri [aria-pressed=true] b{color:var(--blue)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px}.seg button{border-radius:13px;font-weight:700;color:var(--sub)}.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 4px #0b2a4a22}.dep{display:flex;flex-wrap:wrap;gap:6px}.dep span{background:var(--pale);border-radius:10px;padding:.15em .6em;font-weight:600;font-size:.9em}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92em;font-weight:600;color:var(--sub)}.key span{display:inline-flex;align-items:center;gap:.4em}
+.list .seen .n{background:#d3f2df;color:#0b5c2c}.list li.now .n{background:var(--blue);color:#fff}i.d{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-right:.4em}
+label{font-weight:700;display:grid;gap:6px}input,select,textarea{border:0;background:var(--soft);border-radius:14px;padding:.7em .9em;font-size:max(16px,1em);width:100%;resize:vertical}
+.place{background:var(--pale);border-radius:14px;padding:.8em 1em;font-weight:700}.hint{color:var(--sub);font-size:.92em}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sum div{background:var(--pale);border-radius:16px;padding:12px}.sum b{display:block;font-size:1.5em;font-weight:800;line-height:1.2}.sum span{font-size:.88em;color:var(--sub)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--sub)}details>div{display:grid;gap:10px}
+#msg{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:.6em 1.1em;font-weight:700;z-index:9;max-width:90%}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:46% 54%}#ctl{bottom:38px;left:10px;grid-template-columns:repeat(3,44px)}#ctl button{height:44px}#panel{padding:16px 16px 24px}nav{padding-top:4px}#src{left:10px;bottom:6px;font-size:min(10px,2.7vw);white-space:nowrap;padding:2px 6px}#joy{right:10px;bottom:34px;gap:6px}#pad{width:104px;height:104px}#knob{left:28px;top:28px;width:48px;height:48px}nav button{font-size:15px}}
+/* 휴대폰을 가로로 눕혔을 때: 지도와 글을 나란히 */
+@media(max-width:950px) and (min-width:560px) and (max-height:500px) and (orientation:landscape){#app{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:100%}#panel h1{font-size:26px}}
+</style>
+</head>
+<body>
+<script>/* 웹에서 파일을 못 받았을 때: 계속 기다리지 않고 알려 줌 */
+addEventListener('error',e=>{if(e.target&&e.target.tagName=='SCRIPT'){window.NOFILE=1;const l=document.getElementById('load');l.hidden=false;l.innerHTML='인터넷 연결이 끊겨 지도를 다 받지 못했어요<br><button class="pri" style="margin-top:14px" onclick="location.reload()">다시 불러오기</button>'}},true)</script>
+<div id="app">
+ <div id="stage"><div id="load">캠퍼스를 세우고 있어요</div><div id="tags"></div>
+  <div id="ctl"><button id="c-l" aria-label="왼쪽으로 돌리기">↺</button><button id="c-in" aria-label="가까이">＋</button><button id="c-r" aria-label="오른쪽으로 돌리기">↻</button><button id="c-t" aria-label="위에서 보기">위</button><button id="c-out" aria-label="멀리">－</button><button id="c-all" aria-label="전체 보기">전체</button></div>
+  <div id="joy" hidden><div class="look"><button id="w-me">내 위치로</button><button id="w-lock" aria-pressed="false">시선 고정</button></div><div id="pad" aria-label="캐릭터 조종 조이스틱"><i id="knob"></i></div></div>
+  <div id="src">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 기여자</a> · 건물 높이 국토교통부 · 지형 AWS Terrain Tiles</div><div id="guide" hidden><span>포인트를 넣을 곳을 지도에서 눌러 주세요</span><button id="p-no2">취소</button></div><div id="msg" role="status" hidden></div></div>
+ <aside><nav role="tablist"><button role="tab" id="t-tour">둘러보기</button><button role="tab" id="t-map">함께 채우기</button><button role="tab" id="t-course">내 코스</button></nav><div id="panel"></div></aside>
+</div>
+<script src="assets/three.0517c560.js"></script>
+<script src="assets/campus.b8da09b0.js"></script>
+<script src="assets/app.1788d705.js"></script>
+</body>
+</html>
