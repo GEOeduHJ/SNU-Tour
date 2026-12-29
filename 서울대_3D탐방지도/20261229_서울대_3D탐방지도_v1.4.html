@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서울대 3D 탐방지도 v1.3 (20261229)</title>
+<title>서울대 3D 탐방지도 v1.4 (20261229)</title>
 <meta name="description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
 <meta property="og:type" content="website"><meta property="og:title" content="서울대 3D 탐방지도"><meta property="og:description" content="서울대 관악캠퍼스를 3D 지도로 둘러보고, 이야기를 남기고, 캐릭터로 걸어 보는 실내 캠퍼스 투어">
 <meta name="theme-color" content="#d9ecfa">
@@ -1814,8 +1814,7 @@ const show=stay=>{keep();$('app').classList.toggle('crs',S.tab=='course');$('gui
   <button class="pri big" id="p-new">＋ 포인트 추가</button>
   <label>우리 조<select id="f-team">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${d.team==i+1?' selected':''}>${i+1}조</option>`).join('')}</select></label>
   <h2>등록한 포인트 ${S.pins.length}개</h2><div class="key">${Object.entries(CAT).map(([c,v])=>`<span style="--c:${v}"><i></i>${c} ${S.pins.filter(p=>p.cat==c).length}</span>`).join('')}</div>
-  ${S.pins.length?`<ul class="list">${S.pins.slice().reverse().map(p=>`<li><button class="go" data-p="${esc(p.id)}"><i class="d" style="--c:${CAT[p.cat]}"></i>${esc(p.place)}<small>${esc(p.team)}조 · ${esc(p.cat)} · ${esc(p.txt)}</small></button><button class="x" data-ed="${esc(p.id)}" aria-label="${esc(p.place)} 고치기">고치기</button><button class="x" data-del="${esc(p.id)}" aria-label="${esc(p.place)} 지우기">지우기</button></li>`).join('')}</ul><div class="row"><button class="sec" id="p-see">내 코스에서 구경하기</button></div>`:'<p class="hint">아직 비어 있어요. 첫 포인트를 추가해 보세요.</p>'}
-  <details><summary>다른 조와 합치기</summary><div><p class="hint">포인트는 이 기기에만 저장돼요. 내용을 복사해 다른 기기에서 붙여넣으면 한 지도에 모여요.</p><textarea id="f-io" rows="3" aria-label="저장 내용"></textarea><div class="row"><button class="sec" id="p-out">내용 꺼내기</button><button class="sec" id="p-in">붙여넣은 내용 합치기</button></div></div></details>`}
+  ${S.pins.length?`<ul class="list">${S.pins.slice().reverse().map(p=>`<li><button class="go" data-p="${esc(p.id)}"><i class="d" style="--c:${CAT[p.cat]}"></i>${esc(p.place)}<small>${esc(p.team)}조 · ${esc(p.cat)} · ${esc(p.txt)}</small></button><button class="x" data-ed="${esc(p.id)}" aria-label="${esc(p.place)} 고치기">고치기</button><button class="x" data-del="${esc(p.id)}" aria-label="${esc(p.place)} 지우기">지우기</button></li>`).join('')}</ul><div class="row"><button class="sec" id="p-see">내 코스에서 구경하기</button></div>`:'<p class="hint">아직 비어 있어요. 첫 포인트를 추가해 보세요.</p>'}`}
  else{const st=stops(),s=A.near,g=A.go,nx=nextStop(),done=st.filter(o=>S.walk.seen.includes(o.id)).length,rest=[...S.pins,...SPOTS].filter(o=>!S.course.includes(o.id));
   P.innerHTML=(s&&s.cat?`<p class="col" style="color:${CAT[s.cat]}">${esc(s.cat)} · ${esc(s.team)}조</p><h1>${esc(s.place)}</h1><div class="ask">${esc(s.txt)}</div>`:s?`<p class="col">${s.c}</p><h1>${s.n}</h1><h2>${s.t}</h2>${para(s.s)}`:st.length?`<h1>우리 조 탐방 코스</h1><p>${START.n}에서 출발해 주황색 선을 따라 이어지는 우리 코스예요. 캐릭터로 걸으며 이야기를 만나 보세요.</p>`:`<h1>아직 코스가 비어 있어요</h1><p>함께 채우기에서 포인트를 등록하면 여기에 코스로 이어져요. 그 전에도 캐릭터로 자유롭게 걸을 수 있어요.</p>`)+
   (g?`<div class="place">${esc(toward(g.name))} 가는 중<br><span id="w-left" class="hint"></span></div><div class="row"><button class="sec" id="w-stop">멈추기</button><button class="sec" id="w-jump">바로 도착</button></div>`:
@@ -1857,8 +1856,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(id=='p-add'){const q=S.draft,n=q.name.trim(),t=q.txt.trim();if(!n)return msg('장소 이름을 적어 주세요');if(!q.cat)return msg('범례를 하나 골라 주세요');if(!t)return msg('내용을 적어 주세요');
   const v={cat:q.cat,place:n,at:q.place.at,txt:t},old=q.id&&where(q.id);if(old)Object.assign(old,v);else{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);S.pins.push({id,team:q.team,...v});S.course.push(id);sel=id}
   if(old)sel=old.id;S.draft=blank(q.team);drawCourse();show(1);$('panel').scrollTop=0;goTo(v.at,yAt(...v.at),340,20);msg(old?'고친 내용을 저장했어요':'등록했어요. 내 코스에도 이어졌어요')}
- else if(id=='p-out'){const v=JSON.stringify(S.pins);$('f-io').value=v;$('f-io').select();try{navigator.clipboard?.writeText(v).then(()=>msg('복사했어요'),()=>msg('글자를 직접 복사해 주세요'))}catch{}}
- else if(id=='p-in'){try{const a=JSON.parse($('f-io').value),ok=a.filter(p=>p&&typeof p.id=='string'&&CAT[p.cat]&&Array.isArray(p.at)&&p.at.length==2&&p.at.every(Number.isFinite)&&!S.pins.some(q=>q.id==p.id)).map(p=>({id:p.id,team:String(p.team).slice(0,4),cat:p.cat,place:String(p.place).slice(0,40),at:p.at,txt:String(p.txt).slice(0,100)}));S.pins.push(...ok);show(1);msg(ok.length+'개를 합쳤어요')}catch{msg('붙여넣은 내용을 읽을 수 없어요')}}
  else if(d.add){S.course.push(d.add);more=true;reCourse()}else if(d.rm){S.course=S.course.filter(c=>c!=d.rm);reCourse()}else if(d.up){const i=S.course.indexOf(stops()[+d.up].id);[S.course[i-1],S.course[i]]=[S.course[i],S.course[i-1]];reCourse()}});
 document.addEventListener('toggle',e=>{if(e.target.id=='more')more=e.target.open},true);
 document.addEventListener('input',e=>{if(e.target.id=='f-txt'){S.draft.txt=e.target.value;keep()}if(e.target.id=='f-name'){S.draft.name=e.target.value;keep();mark()}if(e.target.id=='f-team'){S.draft.team=e.target.value;keep()}});
